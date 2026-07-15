@@ -162,6 +162,35 @@
     .nav-cta svg { transition: transform 0.2s; }
     .nav-cta:hover svg { transform: translate(2px, -2px); }
 
+    /* Actions cluster (language switch + CTA + mobile toggle) */
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      justify-self: end;
+    }
+
+    /* Language switch */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .lang-switch button {
+      padding: 6px 11px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      background: var(--white);
+      transition: background 0.2s, color 0.2s;
+    }
+    .lang-switch button + button { border-left: 1px solid var(--border); }
+    .lang-switch button.active { background: var(--navy); color: var(--white); }
+    .lang-switch button:not(.active):hover { color: var(--navy); }
+
     /* Mobile toggle */
     .nav-toggle {
       display: none;
@@ -185,8 +214,6 @@
     @media (max-width: 920px) {
       .nav-list, .nav-cta { display: none; }
       .nav-toggle { display: flex; }
-      .nav-inner { grid-template-columns: auto 1fr; }
-      .nav-toggle { justify-self: end; }
       .nav-list.open {
         display: flex;
         flex-direction: column;
@@ -1184,26 +1211,32 @@
     <div class="nav-inner">
 
       <a href="#hero" class="brand">
-        <div class="brand-mark">NA</div>
         <div class="brand-text">Nicolas <span>Alvarez</span></div>
       </a>
 
       <ul class="nav-list" id="nav-list">
-        <li><a href="#about">About</a></li>
-        <li><a href="#work">Experience</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Capabilities</a></li>
-        <li><a href="#research">Research</a></li>
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#work" data-i18n="nav.experience">Experience</a></li>
+        <li><a href="#education" data-i18n="nav.education">Education</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#skills" data-i18n="nav.capabilities">Capabilities</a></li>
+        <li><a href="#research" data-i18n="nav.research">Research</a></li>
       </ul>
 
-      <a href="#contact" class="nav-cta">
-        Get in touch
-        <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
-      </a>
+      <div class="nav-actions">
+        <div class="lang-switch" id="lang-switch" role="group" aria-label="Language">
+          <button type="button" data-lang="en" class="active" aria-pressed="true">EN</button>
+          <button type="button" data-lang="es" aria-pressed="false">ES</button>
+        </div>
 
-      <div class="nav-toggle" id="nav-toggle" aria-label="Menu">
-        <span></span><span></span><span></span>
+        <a href="#contact" class="nav-cta">
+          <span data-i18n="nav.cta">Get in touch</span>
+          <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+        </a>
+
+        <div class="nav-toggle" id="nav-toggle" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </div>
       </div>
     </div>
   </nav>
@@ -1225,23 +1258,23 @@
     <div class="wrap hero-content">
 
       <h1 class="hero-headline">
-        <span class="line">Engineering,</span>
-        <span class="line">Business,</span>
-        <span class="line accent">Perseverance</span>
+        <span class="line" data-i18n="hero.line1">Engineering,</span>
+        <span class="line" data-i18n="hero.line2">Business,</span>
+        <span class="line accent" data-i18n="hero.line3">Perseverance</span>
       </h1>
 
-      <p class="hero-sub">
+      <p class="hero-sub" data-i18n="hero.sub">
         Industrial Engineer and Columbia University MSc Business Analytics. With
         experience across multiple industries creating value across the globe.
       </p>
 
       <div class="hero-cta-row">
         <a href="#work" class="btn-primary">
-          Explore my work
+          <span data-i18n="hero.explore">Explore my work</span>
           <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
         </a>
         <a href="resume.pdf" download class="btn-ghost">
-          Download résumé
+          <span data-i18n="hero.resume">Download résumé</span>
           <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
         </a>
       </div>
@@ -1263,12 +1296,12 @@
                alt="Nicolas Alvarez" />
           <div class="about-photo-caption">
             <span>Nicolas Alvarez</span>
-            <span>New York</span>
+            <span data-i18n="about.location">New York</span>
           </div>
         </div>
 
         <div>
-          <p class="about-statement">
+          <p class="about-statement" data-i18n="about.statement">
             Industrial Engineer with a <strong>MSc in Business Analytics</strong>,
             with experience in Consulting, the Aviation Industry, and Marketing in the US.
           </p>
@@ -1284,9 +1317,9 @@
     <div class="wrap">
 
       <div class="section-head">
-        <h2 class="section-title">Work Experience</h2>
+        <h2 class="section-title" data-i18n="work.title">Work Experience</h2>
         <a href="resume/resume.pdf" download class="section-link">
-          View full résumé
+          <span data-i18n="work.viewResume">View full résumé</span>
           <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
         </a>
       </div>
@@ -1308,18 +1341,18 @@
         <!-- JetFuel Studio — current internship -->
         <article class="work-card">
           <div class="work-image">
-            <span class="work-image-tag">New Business Development</span>
+            <span class="work-image-tag" data-i18n="work.jf.tag">New Business Development</span>
             <img class="work-image-photo" src="jetfuel.jpg" alt="JetFuel Studio" />
           </div>
           <div class="work-card-body">
             <div class="work-card-meta">
-              <span>Jun 2026 to Sep 2026</span>
+              <span data-i18n="work.jf.date">Jun 2026 to Sep 2026</span>
               <span class="work-card-meta-dot"></span>
-              <span>New York, NY</span>
+              <span data-i18n="work.jf.loc">New York, NY</span>
             </div>
-            <h3 class="work-card-title">Business Development Intern</h3>
+            <h3 class="work-card-title" data-i18n="work.jf.title">Business Development Intern</h3>
             <div class="work-card-company">JetFuel Studio</div>
-            <p class="work-card-desc">
+            <p class="work-card-desc" data-i18n="work.jf.desc">
               Working with the New Business Development team to build AI tools that
               assess case studies and accelerate research, saving hours of manual work,
               while contributing to crafting pitches for new clients.
@@ -1330,18 +1363,18 @@
         <!-- Columbia -->
         <article class="work-card">
           <div class="work-image">
-            <span class="work-image-tag">Graduate Teaching Assistant</span>
+            <span class="work-image-tag" data-i18n="work.col.tag">Graduate Teaching Assistant</span>
             <img class="work-image-photo" src="columbia.jpg" alt="Columbia University" />
           </div>
           <div class="work-card-body">
             <div class="work-card-meta">
-              <span>Jan 2026 to Present</span>
+              <span data-i18n="work.col.date">Jan 2026 to Present</span>
               <span class="work-card-meta-dot"></span>
-              <span>New York, NY</span>
+              <span data-i18n="work.col.loc">New York, NY</span>
             </div>
-            <h3 class="work-card-title">Course Assistant, Simulation Modeling &amp; Analysis</h3>
+            <h3 class="work-card-title" data-i18n="work.col.title">Course Assistant, Simulation Modeling &amp; Analysis</h3>
             <div class="work-card-company">Columbia University</div>
-            <p class="work-card-desc">
+            <p class="work-card-desc" data-i18n="work.col.desc">
               Support graduate students through weekly office hours and exam proctoring,
               leveraging AI-assisted tools for consistent grading and timely feedback on
               simulation modeling problems.
@@ -1352,18 +1385,18 @@
         <!-- Avianca -->
         <article class="work-card">
           <div class="work-image">
-            <span class="work-image-tag">Aviation</span>
+            <span class="work-image-tag" data-i18n="work.avi.tag">Aviation</span>
             <img class="work-image-photo" src="avianca.jpg" alt="Avianca Airlines" />
           </div>
           <div class="work-card-body">
             <div class="work-card-meta">
-              <span>Jan 2025 to Mar 2025</span>
+              <span data-i18n="work.avi.date">Jan 2025 to Mar 2025</span>
               <span class="work-card-meta-dot"></span>
-              <span>Bogota, CO</span>
+              <span data-i18n="work.avi.loc">Bogota, CO</span>
             </div>
-            <h3 class="work-card-title">Operations &amp; Commercial Strategy Intern</h3>
+            <h3 class="work-card-title" data-i18n="work.avi.title">Operations &amp; Commercial Strategy Intern</h3>
             <div class="work-card-company">Avianca Airlines</div>
-            <p class="work-card-desc">
+            <p class="work-card-desc" data-i18n="work.avi.desc">
               Developed an automated VBA solution generating PDF account statements for airline
               agency partners, saving roughly 5 hours of manual work per month. Designed a Power BI
               dashboard for incentive payment monitoring and partner performance insights.
@@ -1374,18 +1407,18 @@
         <!-- Alejandria -->
         <article class="work-card">
           <div class="work-image">
-            <span class="work-image-tag">Private Equity</span>
+            <span class="work-image-tag" data-i18n="work.ale.tag">Private Equity</span>
             <img class="work-image-photo" src="alejandria.jpg" alt="Alejandria Corp." />
           </div>
           <div class="work-card-body">
             <div class="work-card-meta">
-              <span>Aug 2024 to Dec 2024</span>
+              <span data-i18n="work.ale.date">Aug 2024 to Dec 2024</span>
               <span class="work-card-meta-dot"></span>
-              <span>Bogota, CO</span>
+              <span data-i18n="work.ale.loc">Bogota, CO</span>
             </div>
-            <h3 class="work-card-title">Intern Analyst, Venture &amp; Impact Investment</h3>
+            <h3 class="work-card-title" data-i18n="work.ale.title">Intern Analyst, Venture &amp; Impact Investment</h3>
             <div class="work-card-company">Alejandria Corp.</div>
-            <p class="work-card-desc">
+            <p class="work-card-desc" data-i18n="work.ale.desc">
               Analyzed financial information for a venture capital ecosystem builder focused on
               impact investment in Latin America. Built automated VBA methods that reduced manual
               reporting work by approximately 4 hours per month.
@@ -1396,18 +1429,18 @@
         <!-- Realtix -->
         <article class="work-card">
           <div class="work-image">
-            <span class="work-image-tag">Consulting</span>
+            <span class="work-image-tag" data-i18n="work.rea.tag">Consulting</span>
             <img class="work-image-photo" src="realtix.jpg" alt="Realtix S.A.S" />
           </div>
           <div class="work-card-body">
             <div class="work-card-meta">
-              <span>Jan 2020 to Mar 2020</span>
+              <span data-i18n="work.rea.date">Jan 2020 to Mar 2020</span>
               <span class="work-card-meta-dot"></span>
-              <span>Bogota, CO</span>
+              <span data-i18n="work.rea.loc">Bogota, CO</span>
             </div>
-            <h3 class="work-card-title">Accounting Assistant</h3>
+            <h3 class="work-card-title" data-i18n="work.rea.title">Accounting Assistant</h3>
             <div class="work-card-company">Realtix S.A.S</div>
-            <p class="work-card-desc">
+            <p class="work-card-desc" data-i18n="work.rea.desc">
               Supported classification of tasks for annual review preparation and contributed to
               drafting project proposals during an early professional role.
             </p>
@@ -1424,18 +1457,18 @@
     <div class="wrap">
 
       <div class="section-head">
-        <h2 class="section-title">Education</h2>
+        <h2 class="section-title" data-i18n="edu.title">Education</h2>
       </div>
 
       <div class="edu-grid">
 
         <div class="edu-card">
           <div class="edu-card-mark"><img src="columbia.jpg" alt="Columbia University" /></div>
-          <div class="edu-card-years">Aug 2025 to Dec 2026</div>
-          <div class="edu-card-degree">Master of Science, Business Analytics</div>
+          <div class="edu-card-years" data-i18n="edu.col.years">Aug 2025 to Dec 2026</div>
+          <div class="edu-card-degree" data-i18n="edu.col.degree">Master of Science, Business Analytics</div>
           <div class="edu-card-institution">Columbia University</div>
-          <div class="edu-card-location">New York, NY · United States</div>
-          <p class="edu-card-courses">
+          <div class="edu-card-location" data-i18n="edu.col.loc">New York, NY · United States</div>
+          <p class="edu-card-courses" data-i18n="edu.col.courses">
             Product Management · Business Analytics ·
             Data Analytics · Sports Analytics · Optimization Models
           </p>
@@ -1443,26 +1476,26 @@
 
         <div class="edu-card">
           <div class="edu-card-mark"><img src="uniandes.jpg" alt="Universidad de Los Andes" /></div>
-          <div class="edu-card-years">Aug 2020 to Dec 2024</div>
-          <div class="edu-card-degree">Bachelor of Industrial Engineering</div>
+          <div class="edu-card-years" data-i18n="edu.uni.years">Aug 2020 to Dec 2024</div>
+          <div class="edu-card-degree" data-i18n="edu.uni.degree">Bachelor of Industrial Engineering</div>
           <div class="edu-card-institution">Universidad de Los Andes</div>
-          <div class="edu-card-location">Bogota · Colombia</div>
-          <p class="edu-card-courses">
+          <div class="edu-card-location" data-i18n="edu.uni.loc">Bogota · Colombia</div>
+          <p class="edu-card-courses" data-i18n="edu.uni.courses">
             Computational Analytics · Finance · Logistics · Optimization
           </p>
         </div>
 
         <div class="edu-card">
           <div class="edu-card-mark"><img src="hm.jpg" alt="Hochschule München" /></div>
-          <div class="edu-card-years">Jan 2023 to Jun 2023</div>
-          <div class="edu-card-degree">Study Abroad, Engineering &amp; Energy</div>
+          <div class="edu-card-years" data-i18n="edu.hm.years">Jan 2023 to Jun 2023</div>
+          <div class="edu-card-degree" data-i18n="edu.hm.degree">Study Abroad, Engineering &amp; Energy</div>
           <div class="edu-card-institution">Hochschule München</div>
-          <div class="edu-card-location">Munich · Germany</div>
-          <p class="edu-card-courses">
-            3D Printing · Aerodynamics · Renewable Energies · Marketing 
+          <div class="edu-card-location" data-i18n="edu.hm.loc">Munich · Germany</div>
+          <p class="edu-card-courses" data-i18n="edu.hm.courses">
+            3D Printing · Aerodynamics · Renewable Energies · Marketing
           </p>
           <a href="hm-grades.pdf" target="_blank" class="edu-card-link">
-            Grades Certificate
+            <span data-i18n="edu.hm.cert">Grades Certificate</span>
             <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
           </a>
         </div>
@@ -1477,7 +1510,7 @@
     <div class="wrap">
 
       <div class="section-head">
-        <h2 class="section-title">Projects</h2>
+        <h2 class="section-title" data-i18n="proj.title">Projects</h2>
       </div>
 
       <div class="work-grid">
@@ -1485,18 +1518,18 @@
         <!-- World Cup 2026 -->
         <a href="https://worldcup2026.nicolasalvarez.org/" target="_blank" rel="noopener" class="work-card">
           <div class="work-image">
-            <span class="work-image-tag">Sports Analytics</span>
+            <span class="work-image-tag" data-i18n="proj.wc.tag">Sports Analytics</span>
             <img class="work-image-photo" src="worldcupimage.jpg" alt="World Cup 2026" />
           </div>
           <div class="work-card-body">
             <div class="work-card-meta">
               <span>2026</span>
               <span class="work-card-meta-dot"></span>
-              <span>Web App</span>
+              <span data-i18n="proj.webapp">Web App</span>
             </div>
             <h3 class="work-card-title">World Cup 2026</h3>
             <div class="work-card-company">worldcup2026.nicolasalvarez.org</div>
-            <p class="work-card-desc">
+            <p class="work-card-desc" data-i18n="proj.wc.desc">
               A companion site for the 2026 World Cup.
             </p>
           </div>
@@ -1505,18 +1538,18 @@
         <!-- Software Supply Chain Security -->
         <a href="https://softwaresupplychain.nicolasalvarez.org/" target="_blank" rel="noopener" class="work-card">
           <div class="work-image">
-            <span class="work-image-tag">Cybersecurity</span>
+            <span class="work-image-tag" data-i18n="proj.ss.tag">Cybersecurity</span>
             <img class="work-image-photo" src="https://images.unsplash.com/photo-1614064548237-096f735f344f?auto=format&amp;fit=crop&amp;w=1200&amp;q=70" alt="Software supply chain security" loading="lazy" />
           </div>
           <div class="work-card-body">
             <div class="work-card-meta">
               <span>2026</span>
               <span class="work-card-meta-dot"></span>
-              <span>Web App</span>
+              <span data-i18n="proj.webapp2">Web App</span>
             </div>
             <h3 class="work-card-title">Software Supply Chain Security</h3>
             <div class="work-card-company">softwaresupplychain.nicolasalvarez.org</div>
-            <p class="work-card-desc">
+            <p class="work-card-desc" data-i18n="proj.ss.desc">
               Capstone Project for MSc: An interactive ROI dashboard for software supply-chain security.
             </p>
           </div>
@@ -1532,7 +1565,7 @@
     <div class="wrap">
 
       <div class="section-head">
-        <h2 class="section-title">Capabilities</h2>
+        <h2 class="section-title" data-i18n="cap.title">Capabilities</h2>
       </div>
 
       <div class="skills-grid">
@@ -1542,8 +1575,8 @@
             <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
           </div>
           <div>
-            <div class="skill-block-num">01 / Stack</div>
-            <h3 class="skill-block-title">Technical Languages</h3>
+            <div class="skill-block-num" data-i18n="cap.b1.num">01 / Stack</div>
+            <h3 class="skill-block-title" data-i18n="cap.b1.title">Technical Languages</h3>
           </div>
           <ul class="skill-list">
             <li><span class="num">01</span>Python</li>
@@ -1559,8 +1592,8 @@
             <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>
           </div>
           <div>
-            <div class="skill-block-num">02 / Platforms</div>
-            <h3 class="skill-block-title">Tools &amp; Software</h3>
+            <div class="skill-block-num" data-i18n="cap.b2.num">02 / Platforms</div>
+            <h3 class="skill-block-title" data-i18n="cap.b2.title">Tools &amp; Software</h3>
           </div>
           <ul class="skill-list">
             <li><span class="num">01</span>Excel</li>
@@ -1576,13 +1609,13 @@
             <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c2.5 3 4 6.5 4 10s-1.5 7-4 10c-2.5-3-4-6.5-4-10s1.5-7 4-10z"/></svg>
           </div>
           <div>
-            <div class="skill-block-num">03 / Spoken</div>
-            <h3 class="skill-block-title">Languages</h3>
+            <div class="skill-block-num" data-i18n="cap.b3.num">03 / Spoken</div>
+            <h3 class="skill-block-title" data-i18n="cap.b3.title">Languages</h3>
           </div>
           <ul class="skill-list">
-            <li><span class="num">01</span>Spanish</li>
-            <li><span class="num">02</span>English</li>
-            <li><span class="num">03</span>German</li>
+            <li><span class="num">01</span><span data-i18n="cap.lang.es">Spanish</span></li>
+            <li><span class="num">02</span><span data-i18n="cap.lang.en">English</span></li>
+            <li><span class="num">03</span><span data-i18n="cap.lang.de">German</span></li>
           </ul>
         </div>
 
@@ -1596,42 +1629,42 @@
     <div class="wrap">
 
       <div class="section-head">
-        <h2 class="section-title">Research</h2>
+        <h2 class="section-title" data-i18n="res.title">Research</h2>
       </div>
 
       <div class="research-grid">
 
         <div>
-          <p class="research-quote">
+          <p class="research-quote" data-i18n="res.quote">
             Designed a Monte Carlo–based methodology that combined irradiance and temperature
             time series with household energy demand and regulatory incentives, simulating cash
             flows, NPV, and IRR <strong>under uncertainty</strong> across roof sizes and tariff paths.
           </p>
 
-          <div class="research-attribution">
+          <div class="research-attribution" data-i18n="res.attr">
             Bachelor Thesis · Universidad de Los Andes · 2024
           </div>
         </div>
 
         <div class="research-facts">
           <div class="research-fact">
-            <div class="research-fact-label">Field</div>
-            <div class="research-fact-value">Renewable Energy &amp; Finance</div>
+            <div class="research-fact-label" data-i18n="res.field.l">Field</div>
+            <div class="research-fact-value" data-i18n="res.field.v">Renewable Energy &amp; Finance</div>
           </div>
           <div class="research-fact">
-            <div class="research-fact-label">Method</div>
-            <div class="research-fact-value">Monte Carlo Simulation</div>
+            <div class="research-fact-label" data-i18n="res.method.l">Method</div>
+            <div class="research-fact-value" data-i18n="res.method.v">Monte Carlo Simulation</div>
           </div>
           <div class="research-fact">
-            <div class="research-fact-label">Tools</div>
-            <div class="research-fact-value">Python &amp; Time-Series Modeling</div>
+            <div class="research-fact-label" data-i18n="res.tools.l">Tools</div>
+            <div class="research-fact-value" data-i18n="res.tools.v">Python &amp; Time-Series Modeling</div>
           </div>
           <div class="research-fact">
-            <div class="research-fact-label">Outputs</div>
-            <div class="research-fact-value">NPV · IRR · Payback Period</div>
+            <div class="research-fact-label" data-i18n="res.out.l">Outputs</div>
+            <div class="research-fact-value" data-i18n="res.out.v">NPV · IRR · Payback Period</div>
           </div>
           <div class="research-fact">
-            <div class="research-fact-label">Year</div>
+            <div class="research-fact-label" data-i18n="res.year.l">Year</div>
             <div class="research-fact-value">2024</div>
           </div>
         </div>
@@ -1651,7 +1684,7 @@
           <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
         </a>
         <a href="https://www.linkedin.com/in/nico-alvarezortiz/" target="_blank" class="contact-secondary">
-          Or find me on LinkedIn
+          <span data-i18n="contact.linkedin">Or find me on LinkedIn</span>
           <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
         </a>
       </div>
@@ -1671,35 +1704,35 @@
             <div class="mark-square">NA</div>
             <div class="mark-text">Nicolas <span>Alvarez</span></div>
           </div>
-          <p class="footer-brand-tag">
+          <p class="footer-brand-tag" data-i18n="footer.tag">
             Industrial Engineer and Columbia University MSc Business Analytics. Based in New York.
           </p>
         </div>
 
         <div class="footer-col">
-          <div class="footer-col-title">Navigation</div>
+          <div class="footer-col-title" data-i18n="footer.nav">Navigation</div>
           <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#work">Experience</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#skills">Capabilities</a></li>
-            <li><a href="#research">Research</a></li>
+            <li><a href="#about" data-i18n="nav.about">About</a></li>
+            <li><a href="#work" data-i18n="nav.experience">Experience</a></li>
+            <li><a href="#education" data-i18n="nav.education">Education</a></li>
+            <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+            <li><a href="#skills" data-i18n="nav.capabilities">Capabilities</a></li>
+            <li><a href="#research" data-i18n="nav.research">Research</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <div class="footer-col-title">Resources</div>
+          <div class="footer-col-title" data-i18n="footer.resources">Resources</div>
           <ul>
-            <li><a href="resume.pdf" download>Résumé</a></li>
-            <li><a href="hm-grades.pdf" target="_blank">HM Certificate</a></li>
+            <li><a href="resume.pdf" download data-i18n="footer.resume">Résumé</a></li>
+            <li><a href="hm-grades.pdf" target="_blank" data-i18n="footer.cert">HM Certificate</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <div class="footer-col-title">Connect</div>
+          <div class="footer-col-title" data-i18n="footer.connect">Connect</div>
           <ul>
-            <li><a href="mailto:na3205@columbia.edu">Email</a></li>
+            <li><a href="mailto:na3205@columbia.edu" data-i18n="footer.email">Email</a></li>
             <li><a href="https://www.linkedin.com/in/nico-alvarezortiz/" target="_blank">LinkedIn</a></li>
           </ul>
         </div>
@@ -1709,7 +1742,7 @@
       <div class="footer-bottom">
         <div>© Nicolas Alvarez · 2026</div>
         <div class="footer-legal">
-          <a href="#hero">Back to top</a>
+          <a href="#hero" data-i18n="footer.top">Back to top</a>
         </div>
       </div>
 
@@ -1787,6 +1820,163 @@
     document.querySelectorAll('.work-card').forEach((c, i) => c.style.transitionDelay = (i * 0.08) + 's');
     document.querySelectorAll('.edu-card').forEach((c, i) => c.style.transitionDelay = (i * 0.1) + 's');
     document.querySelectorAll('.skill-block').forEach((c, i) => c.style.transitionDelay = (i * 0.1) + 's');
+
+
+    // ── Language switch (EN default / ES) ────────────────────────
+    (function () {
+      // Spanish strings, keyed by the element's data-i18n value.
+      // English stays the source of truth in the HTML; anything missing
+      // here simply falls back to the original English.
+      const es = {
+        // Navigation
+        'nav.about': 'Sobre mí',
+        'nav.experience': 'Experiencia',
+        'nav.education': 'Educación',
+        'nav.projects': 'Proyectos',
+        'nav.capabilities': 'Capacidades',
+        'nav.research': 'Investigación',
+        'nav.cta': 'Contáctame',
+
+        // Hero
+        'hero.line1': 'Ingeniería,',
+        'hero.line2': 'Negocios,',
+        'hero.line3': 'Perseverancia',
+        'hero.sub': 'Ingeniero Industrial y MSc en Business Analytics de Columbia University. Con experiencia en múltiples industrias, generando valor en todo el mundo.',
+        'hero.explore': 'Explora mi trabajo',
+        'hero.resume': 'Descargar CV',
+
+        // About
+        'about.location': 'Nueva York',
+        'about.statement': 'Ingeniero Industrial con una <strong>Maestría en Business Analytics</strong>, con experiencia en consultoría, la industria de la aviación y marketing en Estados Unidos.',
+
+        // Work
+        'work.title': 'Experiencia Laboral',
+        'work.viewResume': 'Ver CV completo',
+        'work.jf.tag': 'Desarrollo de Nuevos Negocios',
+        'work.jf.date': 'Jun 2026 a Sep 2026',
+        'work.jf.loc': 'Nueva York, NY',
+        'work.jf.title': 'Practicante de Desarrollo de Negocios',
+        'work.jf.desc': 'Colaboro con el equipo de Desarrollo de Nuevos Negocios para crear herramientas de IA que evalúan casos de estudio y aceleran la investigación, ahorrando horas de trabajo manual, además de contribuir a la elaboración de propuestas para nuevos clientes.',
+        'work.col.tag': 'Asistente de Docencia de Posgrado',
+        'work.col.date': 'Ene 2026 al Presente',
+        'work.col.loc': 'Nueva York, NY',
+        'work.col.title': 'Asistente del Curso, Modelado y Análisis de Simulación',
+        'work.col.desc': 'Apoyo a estudiantes de posgrado mediante horas de consulta semanales y supervisión de exámenes, usando herramientas asistidas por IA para una calificación consistente y retroalimentación oportuna en problemas de modelado de simulación.',
+        'work.avi.tag': 'Aviación',
+        'work.avi.date': 'Ene 2025 a Mar 2025',
+        'work.avi.loc': 'Bogotá, CO',
+        'work.avi.title': 'Practicante de Operaciones y Estrategia Comercial',
+        'work.avi.desc': 'Desarrollé una solución automatizada en VBA que genera estados de cuenta en PDF para agencias aliadas de la aerolínea, ahorrando cerca de 5 horas de trabajo manual al mes. Diseñé un tablero en Power BI para el monitoreo de pagos de incentivos y el análisis del desempeño de los aliados.',
+        'work.ale.tag': 'Capital Privado',
+        'work.ale.date': 'Ago 2024 a Dic 2024',
+        'work.ale.loc': 'Bogotá, CO',
+        'work.ale.title': 'Analista Practicante, Inversión de Riesgo e Impacto',
+        'work.ale.desc': 'Analicé información financiera para un constructor de ecosistemas de capital de riesgo enfocado en inversión de impacto en América Latina. Construí métodos automatizados en VBA que redujeron el trabajo manual de reportería en aproximadamente 4 horas al mes.',
+        'work.rea.tag': 'Consultoría',
+        'work.rea.date': 'Ene 2020 a Mar 2020',
+        'work.rea.loc': 'Bogotá, CO',
+        'work.rea.title': 'Asistente Contable',
+        'work.rea.desc': 'Apoyé la clasificación de tareas para la preparación de la revisión anual y contribuí a la redacción de propuestas de proyectos en una etapa temprana de mi carrera profesional.',
+
+        // Education
+        'edu.title': 'Educación',
+        'edu.col.years': 'Ago 2025 a Dic 2026',
+        'edu.col.degree': 'Maestría en Ciencias, Business Analytics',
+        'edu.col.loc': 'Nueva York, NY · Estados Unidos',
+        'edu.col.courses': 'Gestión de Producto · Business Analytics · Análisis de Datos · Análisis Deportivo · Modelos de Optimización',
+        'edu.uni.years': 'Ago 2020 a Dic 2024',
+        'edu.uni.degree': 'Ingeniería Industrial',
+        'edu.uni.loc': 'Bogotá · Colombia',
+        'edu.uni.courses': 'Analítica Computacional · Finanzas · Logística · Optimización',
+        'edu.hm.years': 'Ene 2023 a Jun 2023',
+        'edu.hm.degree': 'Intercambio, Ingeniería y Energía',
+        'edu.hm.loc': 'Múnich · Alemania',
+        'edu.hm.courses': 'Impresión 3D · Aerodinámica · Energías Renovables · Marketing',
+        'edu.hm.cert': 'Certificado de Notas',
+
+        // Projects
+        'proj.title': 'Proyectos',
+        'proj.wc.tag': 'Análisis Deportivo',
+        'proj.webapp': 'Aplicación Web',
+        'proj.wc.desc': 'Un sitio complementario para el Mundial 2026.',
+        'proj.ss.tag': 'Ciberseguridad',
+        'proj.webapp2': 'Aplicación Web',
+        'proj.ss.desc': 'Proyecto Capstone de la Maestría: un tablero interactivo de ROI para la seguridad de la cadena de suministro de software.',
+
+        // Capabilities
+        'cap.title': 'Capacidades',
+        'cap.b1.num': '01 / Stack',
+        'cap.b1.title': 'Lenguajes Técnicos',
+        'cap.b2.num': '02 / Plataformas',
+        'cap.b2.title': 'Herramientas y Software',
+        'cap.b3.num': '03 / Habladas',
+        'cap.b3.title': 'Idiomas',
+        'cap.lang.es': 'Español',
+        'cap.lang.en': 'Inglés',
+        'cap.lang.de': 'Alemán',
+
+        // Research
+        'res.title': 'Investigación',
+        'res.quote': 'Diseñé una metodología basada en Monte Carlo que combinó series de tiempo de irradiancia y temperatura con la demanda energética de los hogares e incentivos regulatorios, simulando flujos de caja, VPN y TIR <strong>bajo incertidumbre</strong> para distintos tamaños de techo y trayectorias tarifarias.',
+        'res.attr': 'Tesis de Pregrado · Universidad de Los Andes · 2024',
+        'res.field.l': 'Área',
+        'res.field.v': 'Energía Renovable y Finanzas',
+        'res.method.l': 'Método',
+        'res.method.v': 'Simulación de Monte Carlo',
+        'res.tools.l': 'Herramientas',
+        'res.tools.v': 'Python y Modelado de Series de Tiempo',
+        'res.out.l': 'Resultados',
+        'res.out.v': 'VPN · TIR · Período de Recuperación',
+        'res.year.l': 'Año',
+
+        // Contact
+        'contact.linkedin': 'O encuéntrame en LinkedIn',
+
+        // Footer
+        'footer.tag': 'Ingeniero Industrial y MSc en Business Analytics de Columbia University. Radicado en Nueva York.',
+        'footer.nav': 'Navegación',
+        'footer.resources': 'Recursos',
+        'footer.resume': 'CV',
+        'footer.cert': 'Certificado HM',
+        'footer.connect': 'Contacto',
+        'footer.email': 'Correo',
+        'footer.top': 'Volver arriba'
+      };
+
+      const nodes = document.querySelectorAll('[data-i18n]');
+      const enOriginal = new Map();
+      nodes.forEach(el => enOriginal.set(el, el.innerHTML));
+
+      const buttons = document.querySelectorAll('#lang-switch button');
+
+      function setLang(lang) {
+        nodes.forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (lang === 'es' && es[key] != null) {
+            el.innerHTML = es[key];
+          } else {
+            el.innerHTML = enOriginal.get(el);
+          }
+        });
+        document.documentElement.setAttribute('lang', lang);
+        buttons.forEach(b => {
+          const active = b.getAttribute('data-lang') === lang;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        try { localStorage.setItem('site-lang', lang); } catch (e) {}
+      }
+
+      buttons.forEach(b => b.addEventListener('click', () => setLang(b.getAttribute('data-lang'))));
+
+      // Default is English; only an explicit prior choice overrides it.
+      let initial = 'en';
+      try {
+        const saved = localStorage.getItem('site-lang');
+        if (saved === 'es' || saved === 'en') initial = saved;
+      } catch (e) {}
+      setLang(initial);
+    })();
 
   </script>
 
