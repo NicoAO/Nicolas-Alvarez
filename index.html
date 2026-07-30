@@ -854,7 +854,8 @@
 
     .cert-row {
       display: grid;
-      grid-template-columns: 160px 1fr auto;
+      grid-template-columns: 72px 150px 1fr auto;
+      grid-template-areas: "logo date main tag";
       gap: 32px;
       align-items: baseline;
       padding: 26px 0;
@@ -866,7 +867,57 @@
       padding-left: 16px;
     }
 
+    .cert-logo {
+      grid-area: logo;
+      align-self: center;
+      height: 48px;
+      display: flex;
+      align-items: center;
+    }
+    .cert-logo img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      object-position: left center;
+      /* Blends the light, non-transparent boxes some logos ship with
+         into the white section background. */
+      mix-blend-mode: multiply;
+      filter: grayscale(100%);
+      opacity: 0.85;
+      transition: filter 0.3s, opacity 0.3s;
+    }
+    .cert-row:hover .cert-logo img {
+      filter: grayscale(0%);
+      opacity: 1;
+    }
+    .cert-logo-text {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--muted-lt);
+      transition: color 0.3s;
+    }
+    .cert-row:hover .cert-logo-text { color: var(--columbia); }
+
+    .cert-main { grid-area: main; }
+
+    .cert-verify {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-top: 12px;
+      transition: gap 0.2s, color 0.2s;
+    }
+    .cert-verify:hover { gap: 11px; color: var(--columbia); }
+
     .cert-date {
+      grid-area: date;
       font-family: var(--mono);
       font-size: 11px;
       letter-spacing: 0.08em;
@@ -887,6 +938,7 @@
       margin-top: 6px;
     }
     .cert-tag {
+      grid-area: tag;
       justify-self: end;
       font-family: var(--mono);
       font-size: 10.5px;
@@ -905,16 +957,27 @@
 
     @media (max-width: 860px) {
       .cert-row {
-        grid-template-columns: 1fr auto;
-        gap: 10px 20px;
+        grid-template-columns: 56px 1fr auto;
+        grid-template-areas:
+          "logo date tag"
+          "main main main";
+        gap: 12px 18px;
         padding: 22px 0;
       }
-      .cert-date { grid-column: 1 / -1; }
+      .cert-logo { height: 32px; }
+      .cert-date { align-self: center; }
       .cert-tag { align-self: center; }
     }
     @media (max-width: 560px) {
-      .cert-row { grid-template-columns: 1fr; }
-      .cert-tag { justify-self: start; }
+      .cert-row {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "logo tag"
+          "date date"
+          "main main";
+        gap: 10px 18px;
+      }
+      .cert-logo { justify-content: flex-start; }
     }
 
 
@@ -1588,8 +1651,9 @@
       <div class="cert-list">
 
         <div class="cert-row">
+          <div class="cert-logo"><span class="cert-logo-text">ETS</span></div>
           <div class="cert-date" data-i18n="cert.toefl.date">Dec 2024 — Dec 2026</div>
-          <div>
+          <div class="cert-main">
             <h3 class="cert-name">TOEFL iBT</h3>
             <div class="cert-issuer">ETS</div>
           </div>
@@ -1597,55 +1661,85 @@
         </div>
 
         <div class="cert-row">
+          <div class="cert-logo"><img src="powerbi.png" alt="Microsoft Power BI" /></div>
           <div class="cert-date">Nov 2024</div>
-          <div>
+          <div class="cert-main">
             <h3 class="cert-name">Harnessing the Power of Data with Power BI</h3>
             <div class="cert-issuer">Microsoft</div>
+            <a href="https://www.coursera.org/account/accomplishments/verify/RTEAAMWCA7PS" target="_blank" rel="noopener" class="cert-verify">
+              <span data-i18n="cert.verify">View credential</span>
+              <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
           </div>
           <div class="cert-tag" data-i18n="cert.pbi.tag">Data &amp; BI</div>
         </div>
 
         <div class="cert-row">
+          <div class="cert-logo"><img src="isae.png" alt="ISAE-SUPAERO" /></div>
           <div class="cert-date">Nov 2024</div>
-          <div>
+          <div class="cert-main">
             <h3 class="cert-name">Specialization on Fundamentals of Flight Mechanics</h3>
             <div class="cert-issuer">ISAE-SUPAERO</div>
+            <a href="https://www.coursera.org/account/accomplishments/specialization/CXIGK2BB6KMY" target="_blank" rel="noopener" class="cert-verify">
+              <span data-i18n="cert.verify">View credential</span>
+              <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
           </div>
           <div class="cert-tag" data-i18n="cert.isae.tag">Aerospace</div>
         </div>
 
         <div class="cert-row">
+          <div class="cert-logo"><img src="tum.png" alt="Technical University of Munich" /></div>
           <div class="cert-date" data-i18n="cert.tum.date">Dec 2023</div>
-          <div>
+          <div class="cert-main">
             <h3 class="cert-name">Digitalisation in the Aerospace Industry</h3>
             <div class="cert-issuer">Technical University of Munich</div>
+            <a href="https://www.coursera.org/account/accomplishments/verify/Y2QQD9AR32WN" target="_blank" rel="noopener" class="cert-verify">
+              <span data-i18n="cert.verify">View credential</span>
+              <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
           </div>
           <div class="cert-tag" data-i18n="cert.tum.tag">Aerospace</div>
         </div>
 
         <div class="cert-row">
+          <div class="cert-logo"><img src="ibm.jpg" alt="IBM" /></div>
           <div class="cert-date" data-i18n="cert.ibm.date">Dec 2023</div>
-          <div>
+          <div class="cert-main">
             <h3 class="cert-name">Machine Learning with Python</h3>
             <div class="cert-issuer">IBM</div>
+            <a href="https://www.credly.com/badges/110a71af-5bb2-45ae-b0a0-451282006b0a/linked_in_profile" target="_blank" rel="noopener" class="cert-verify">
+              <span data-i18n="cert.verify">View credential</span>
+              <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
           </div>
           <div class="cert-tag">Machine Learning</div>
         </div>
 
         <div class="cert-row">
+          <div class="cert-logo"><img src="yale.png" alt="Yale University" /></div>
           <div class="cert-date" data-i18n="cert.yale.date">Dec 2023</div>
-          <div>
+          <div class="cert-main">
             <h3 class="cert-name">Financial Markets (with Honors)</h3>
             <div class="cert-issuer">Yale University</div>
+            <a href="https://www.coursera.org/account/accomplishments/verify/RFFCUGDPMY9J" target="_blank" rel="noopener" class="cert-verify">
+              <span data-i18n="cert.verify">View credential</span>
+              <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
           </div>
           <div class="cert-tag" data-i18n="cert.yale.tag">Finance</div>
         </div>
 
         <div class="cert-row">
+          <div class="cert-logo"><img src="uniandes-logo.png" alt="Universidad de Los Andes" /></div>
           <div class="cert-date">Oct 2023</div>
-          <div>
+          <div class="cert-main">
             <h3 class="cert-name">Los portafolios y las inversiones en el mercado de capitales</h3>
             <div class="cert-issuer">Universidad de Los Andes</div>
+            <a href="https://www.coursera.org/account/accomplishments/verify/LN77GM2LGMQT" target="_blank" rel="noopener" class="cert-verify">
+              <span data-i18n="cert.verify">View credential</span>
+              <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg>
+            </a>
           </div>
           <div class="cert-tag" data-i18n="cert.uni.tag">Finance</div>
         </div>
@@ -2049,6 +2143,7 @@
 
         // Certifications
         'cert.title': 'Certificaciones',
+        'cert.verify': 'Ver credencial',
         'cert.toefl.date': 'Dic 2024 — Dic 2026',
         'cert.toefl.tag': 'Idiomas',
         'cert.pbi.tag': 'Datos y BI',
