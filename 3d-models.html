@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EaseNest | 3D Models | Nicolas Alvarez</title>
+  <meta name="description" content="Interactive 3D models of the EaseNest stair-track kit and the Stroller Lift prototype.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --navy-2: #13294b;
+      --ink: #1a2433;
+      --muted: #5b6776;
+      --line: #dfe4ea;
+      --stage: #eef1f5;
+      --accent: #2f6fde;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'IBM Plex Sans', system-ui, sans-serif;
+      color: var(--ink);
+      background: #fff;
+      line-height: 1.55;
+    }
+    header.hero {
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff;
+      padding: 72px 24px 64px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      color: #9fb4d6;
+      margin-bottom: 14px;
+    }
+    header.hero h1 { font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 600; line-height: 1.15; }
+    header.hero p { max-width: 640px; margin-top: 16px; color: #c9d5e8; font-size: 1.05rem; }
+
+    main { padding: 56px 24px 80px; }
+    .models {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      gap: 28px;
+    }
+    .model-card {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+    }
+    model-viewer {
+      width: 100%;
+      height: 460px;
+      background: radial-gradient(ellipse at 50% 35%, #ffffff 0%, var(--stage) 70%);
+      --poster-color: transparent;
+      --progress-bar-color: var(--accent);
+    }
+    .viewer-wrap { position: relative; }
+    .hint {
+      position: absolute;
+      left: 14px;
+      bottom: 12px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: rgba(255,255,255,0.85);
+      padding: 4px 8px;
+      border-radius: 3px;
+      pointer-events: none;
+    }
+    .fs-btn {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      font: 500 0.75rem 'IBM Plex Sans', sans-serif;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    .fs-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .model-body { padding: 24px 26px 28px; border-top: 1px solid var(--line); }
+    .model-body .eyebrow { color: var(--accent); margin-bottom: 8px; }
+    .model-body h2 { font-size: 1.35rem; font-weight: 600; }
+    .model-body p { color: var(--muted); margin-top: 10px; font-size: 0.97rem; }
+    .specs {
+      list-style: none;
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 20px;
+      font-size: 0.88rem;
+    }
+    .specs li { border-top: 1px solid var(--line); padding-top: 8px; }
+    .specs span { display: block; font-size: 0.72rem; text-transform: uppercase; color: var(--muted); }
+
+    @media (max-width: 520px) {
+      .models { grid-template-columns: 1fr; }
+      model-viewer { height: 360px; }
+      .specs { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Human-Centered Design | Columbia University</div>
+      <h1>EaseNest: getting strollers up NYC subway stairs</h1>
+      <p>Two mechanical concepts modeled in CAD. Drag to rotate, scroll or pinch to zoom, right-click or two-finger drag to pan.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap models">
+
+      <article class="model-card">
+        <div class="viewer-wrap">
+          <model-viewer
+            src="easenest-stair-track.glb"
+            alt="3D model of a stroller fitted with the EaseNest stair-track kit, shown on NYC code stairs"
+            camera-controls
+            touch-action="pan-y"
+            interaction-prompt="none"
+            shadow-intensity="0.8"
+            exposure="1.05"
+            camera-orbit="-35deg 75deg 2.9m"
+            camera-target="0.33m 0.45m 0m"
+            loading="lazy">
+          </model-viewer>
+          <span class="hint">drag to rotate</span>
+          <button class="fs-btn" type="button">Full screen</button>
+        </div>
+        <div class="model-body">
+          <div class="eyebrow">Concept A</div>
+          <h2>Stair-track kit for strollers</h2>
+          <p>A kit that clamps to the stroller's rear axle and legs. On stairs, a linear actuator lowers a powered track under the stroller so it rides up and down the steps.</p>
+          <ul class="specs">
+            <li><span>Drive</span>BLDC motor, planetary gearbox, brake</li>
+            <li><span>Power</span>18V 4Ah battery pack</li>
+            <li><span>Actuator</span>1000 N, 250 mm stroke</li>
+            <li><span>Shown on</span>NYC code stairs</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="model-card">
+        <div class="viewer-wrap">
+          <model-viewer
+            src="stroller-lift.glb"
+            alt="3D model of the Stroller Lift, a rail-mounted platform lift along a staircase"
+            camera-controls
+            touch-action="pan-y"
+            interaction-prompt="none"
+            shadow-intensity="0.8"
+            exposure="1.05"
+            camera-orbit="25deg 82deg 6.5m"
+            camera-target="1.5m 1.3m -0.8m"
+            loading="lazy">
+          </model-viewer>
+          <span class="hint">drag to rotate</span>
+          <button class="fs-btn" type="button">Full screen</button>
+        </div>
+        <div class="model-body">
+          <div class="eyebrow">Other project prototypes developed</div>
+          <h2>Stroller Lift</h2>
+          <p>A motorized carriage runs on a rail along the side of the staircase and carries the stroller on a docking platform. Riders call it from posts at the top and bottom of the stairs.</p>
+          <ul class="specs">
+            <li><span>Motion</span>Rail carriage with slew drive and arm</li>
+            <li><span>Controls</span>Call posts with button and screen</li>
+            <li><span>Safety</span>Solenoid latches and position sensors</li>
+            <li><span>Parts</span>170+ modeled components</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <script>
+    document.querySelectorAll('.viewer-wrap').forEach((wrap) => {
+      const btn = wrap.querySelector('.fs-btn');
+      const viewer = wrap.querySelector('model-viewer');
+      btn.addEventListener('click', () => {
+        if (document.fullscreenElement) {
+          document.exitFullscreen();
+        } else if (viewer.requestFullscreen) {
+          viewer.requestFullscreen();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
